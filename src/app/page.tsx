@@ -1,65 +1,123 @@
-import Image from "next/image";
+"use client"
 
-export default function Home() {
+import { Card } from "@/components/Card";
+import GeoForms from "@/components/GeoFroms";
+import { Person } from "@/components/Person";
+import { peopleList } from "@/data/people";
+import { Exercicio1 } from "./Exercicio1/Exercicio1";
+import { CustomButton } from "@/components/CustomButton";
+import { FormEvent, useState } from "react";
+import { Person as p } from "@/types/Person";
+import { TodoItem } from "@/types/TodoItem";
+
+
+function Page() {
+  const [count, setCount] = useState<number>(0); //Hook
+  const [showSecret, setShowSecret] = useState<boolean>(false);
+  const [nameInput, setNameInput] = useState<string>("");
+  const [fullName, setFullName] = useState<p>({name: "andre", lastname: "costa"});
+
+  const [list, setList] = useState<TodoItem[]>([{ label: `coisa1`, checked: false}, { label: 'coisa 2', checked: false }])
+
+  const handleClickButton = () =>{
+    setCount(count + 1)
+    setCount(c => { return c + 5})
+    setShowSecret(!showSecret);
+  }
+
+  //Exercicios
+  // return (
+  //   <Exercicio1 />
+  // );
+
+  const handleButton1 = () => alert("clicou no botao 1");
+  const handleButton2 = () => alert("clicou no botao 2");
+  const handleButton3 = () => alert("clicou no botao 3");
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    alert("Enviado");
+  }
+
+  // Exemploes das aulas
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="w-screen h-screen flex flex-col justify-center">
+      <h1 className="font-bold text-2xl">Ola mundo</h1>
+      <h2>Ola mundo 2</h2>
+
+      <GeoForms />
+
+      <Person
+        name="Elon Musk"
+        avatar="https://classic.exame.com/wp-content/uploads/2021/04/Elon-Musk.jpg?quality=7"
+        roles={['CEO TESLA', 'CEO SpaceX']}
+      />
+
+      <Person
+        name="Jeff Bezos"
+        avatar="https://imageio.forbes.com/specials-images/imageserve/67531eb2b5f7c9e191f632d7/0x0.jpg?format=jpg&crop=711,713,x316,y125,safe&height=416&width=416&fit=bounds"
+        roles={['CEO Amazon', 'CEO Blue Origin']}
+      />
+
+       <Person
+        name="Joao"
+        roles={['Barraca de acai']}
+      />
+
+      <hr />
+
+      <Card author="">
+        <>
+          <h3 className="text-3xl font-bold italic">Frase de efeito</h3>
+        </>
+      </Card>
+
+      <hr />
+
+      {peopleList.length > 0 && 
+        <ul>
+          { peopleList.map(person => <li key={person.id}> {person.name} - {person.profession} </li>) }
+        </ul>
+      }
+
+      <hr />
+
+      <button onClick={() => alert("funcionou")} className="w-32 flex justify-center items-center p-3 bg-blue-300 text-white rounded-md">Click Aqui!</button>
+
+      <hr />
+
+      <CustomButton label="Clique aqui 1" aoClicar={handleButton1} />
+      <CustomButton label="Clique aqui 2" aoClicar={handleButton2} />
+      <CustomButton label="Clique aqui 3" aoClicar={handleButton3} />
+
+      <hr />
+
+      <form action="" className="mb-3" onSubmit={handleSubmit}>
+        Nome: <input type="text" name="nome" id="nome" />
+        <button type="submit" value="Enviar">Enviar</button>
+      </form>
+
+      <hr />
+      <p>{count}</p>
+      <button onClick={handleClickButton} className="p-3 w-32 flex justify-center items-center bg-blue-300 text-white rounded-md">+1</button>
+      {showSecret && <div className="p-3 bg-blue-300 rounded-md mt-3 ">Area secreta</div>}
+      <input onChange={(e) => {setNameInput(e.target.value)}}  type="text" name="name" id="name" className="border border-black p-3 text-xl text-black rounded" value={nameInput} />
+      <p>{nameInput}</p>
+
+      <hr />
+      <input onChange={e => setFullName({...fullName, name: e.target.value })} type="text" name="nome2" id="nome2" className="border border-black p-3 text-2xl text-black rounded-md mb-3" placeholder="nome" />
+      <input onChange={e => setFullName({...fullName, lastname: e.target.value })} type="text" name="sobrenome" id="sobrenome" className="border border-black p-3 text-2xl text-black rounded-md mb-3" placeholder="sobrenome" />
+      <p>Meu nome é</p>
+      <p>{fullName.name} {fullName.lastname}</p>
+
+      <hr />
+
+      <ul>
+        {list.map(i => <li key={i.label}> {i.label} - {i.checked} </li>)}
+      </ul>
+
     </div>
   );
 }
+
+export default Page;
